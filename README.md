@@ -25,7 +25,7 @@ provider "aws" {
 }
 
 module "backup" {
-  source    = "github.com/oreondev/terraform-aws-backup-baseline"
+  source    = "github.com/oreondev/terraform-aws-backup-baseline?ref=v0.1.1"
   providers = { aws = aws, aws.copy = aws.copy }
 
   name                = "prod"
@@ -47,7 +47,7 @@ See `variables.tf`; every input has a description. The ones to think about: `vau
 
 ## Validation
 
-`terraform fmt -check`, then `init -backend=false` and `validate` on the example in CI.
+`terraform fmt -check`, then `init -backend=false` and `validate` on the example in CI. `tflint` and `trivy config` run as well; HIGH and CRITICAL findings fail the build, and the one accepted finding (if any) carries a `trivy:ignore` comment with its reason.
 
 ## Why this exists
 

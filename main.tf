@@ -50,9 +50,13 @@ resource "aws_backup_vault_lock_configuration" "copy" {
 # Notifications: failed backup/copy jobs and completed/failed restores to SNS + email.
 # ──────────────────────────────────────────────────────────────────────────────
 
+# Encryption is optional because the publishing AWS service must be allowed to
+# use the key, which only a customer managed key can grant. Set sns_kms_key_id.
+#trivy:ignore:AWS-0095
 resource "aws_sns_topic" "this" {
-  name = "${var.name}-backup-events"
-  tags = var.tags
+  name              = "${var.name}-backup-events"
+  kms_master_key_id = var.sns_kms_key_id
+  tags              = var.tags
 }
 
 data "aws_iam_policy_document" "sns" {

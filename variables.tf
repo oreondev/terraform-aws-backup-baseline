@@ -29,13 +29,15 @@ variable "vault_lock_enabled" {
 }
 
 variable "vault_lock_min_retention_days" {
-  type    = number
-  default = 7
+  description = "Vault Lock: shortest retention, in days, that a recovery point in the vaults may have."
+  type        = number
+  default     = 7
 }
 
 variable "vault_lock_max_retention_days" {
-  type    = number
-  default = 400
+  description = "Vault Lock: longest retention, in days, that a recovery point in the vaults may have."
+  type        = number
+  default     = 400
 }
 
 variable "vault_lock_changeable_for_days" {
@@ -69,18 +71,21 @@ variable "daily_schedule" {
 }
 
 variable "daily_retention_days" {
-  type    = number
-  default = 35
+  description = "Days to keep daily recovery points."
+  type        = number
+  default     = 35
 }
 
 variable "weekly_schedule" {
-  type    = string
-  default = "cron(0 4 ? * SUN *)"
+  description = "Cron (UTC) for the weekly rule."
+  type        = string
+  default     = "cron(0 4 ? * SUN *)"
 }
 
 variable "weekly_retention_days" {
-  type    = number
-  default = 90
+  description = "Days to keep weekly recovery points."
+  type        = number
+  default     = 90
 }
 
 variable "monthly_enabled" {
@@ -90,13 +95,15 @@ variable "monthly_enabled" {
 }
 
 variable "monthly_schedule" {
-  type    = string
-  default = "cron(0 5 1 * ? *)"
+  description = "Cron (UTC) for the monthly rule."
+  type        = string
+  default     = "cron(0 5 1 * ? *)"
 }
 
 variable "monthly_cold_storage_after_days" {
-  type    = number
-  default = 90
+  description = "Days before monthly recovery points move to cold storage."
+  type        = number
+  default     = 90
 }
 
 variable "monthly_retention_days" {
@@ -112,8 +119,9 @@ variable "selection_tag_key" {
 }
 
 variable "selection_tag_value" {
-  type    = string
-  default = "true"
+  description = "Tag value that selects resources for backup (with selection_tag_key)."
+  type        = string
+  default     = "true"
 }
 
 variable "resource_arns" {
@@ -123,6 +131,13 @@ variable "resource_arns" {
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags added to every taggable resource the module creates."
+  type        = map(string)
+  default     = {}
+}
+
+variable "sns_kms_key_id" {
+  description = "KMS key (ID, ARN or alias) that encrypts the SNS topic. Use a customer managed key whose policy lets backup.amazonaws.com use it; the AWS managed alias/aws/sns key does not allow that, and notifications would silently stop. null leaves the topic unencrypted."
+  type        = string
+  default     = null
 }
