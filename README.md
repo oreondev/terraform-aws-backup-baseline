@@ -1,5 +1,7 @@
 # terraform-aws-backup-baseline
 
+[![Terraform Registry](https://img.shields.io/badge/registry-oreondev%2Fbackup--baseline%2Faws-7B42BC?logo=terraform)](https://registry.terraform.io/modules/oreondev/backup-baseline/aws)
+
 An AWS Backup baseline that a small team can apply in an afternoon: a locked vault, a cross-region (or cross-account) copy of every recovery point, daily/weekly/monthly rules with sensible retention, tag-based selection, failure notifications, and a restore-test runbook, because a backup that has never been restored is a hypothesis.
 
 ## What it creates
@@ -25,7 +27,8 @@ provider "aws" {
 }
 
 module "backup" {
-  source    = "github.com/oreondev/terraform-aws-backup-baseline?ref=v0.1.2"
+  source    = "oreondev/backup-baseline/aws"
+  version   = "~> 0.1"
   providers = { aws = aws, aws.copy = aws.copy }
 
   name                = "prod"
