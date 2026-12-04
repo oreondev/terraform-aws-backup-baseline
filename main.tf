@@ -1,14 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-  required_providers {
-    aws = {
-      source                = "hashicorp/aws"
-      version               = ">= 5.0"
-      configuration_aliases = [aws.copy]
-    }
-  }
-}
-
 # ──────────────────────────────────────────────────────────────────────────────
 # Vaults: a primary vault in this region and, when copy_enabled, a second vault in
 # the region of the aws.copy provider (ideally in a separate backup account) so a
@@ -213,22 +202,3 @@ resource "aws_backup_selection" "by_arn" {
   resources    = var.resource_arns
 }
 
-output "primary_vault_arn" {
-  value = aws_backup_vault.primary.arn
-}
-
-output "copy_vault_arn" {
-  value = var.copy_enabled ? aws_backup_vault.copy[0].arn : null
-}
-
-output "plan_id" {
-  value = aws_backup_plan.this.id
-}
-
-output "backup_role_arn" {
-  value = aws_iam_role.backup.arn
-}
-
-output "sns_topic_arn" {
-  value = aws_sns_topic.this.arn
-}

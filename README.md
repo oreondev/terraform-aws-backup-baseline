@@ -25,7 +25,7 @@ provider "aws" {
 }
 
 module "backup" {
-  source    = "github.com/oreondev/terraform-aws-backup-baseline?ref=v0.1.1"
+  source    = "github.com/oreondev/terraform-aws-backup-baseline?ref=v0.1.2"
   providers = { aws = aws, aws.copy = aws.copy }
 
   name                = "prod"
